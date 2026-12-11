@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142b3b">
+<title>House Record — Your home's memory</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">H</div><div><strong>HOUSE RECORD</strong><small>Your home's memory.</small></div></div>
+  <div class="top-actions"><button class="btn ghost" id="importBtn">Restore</button><button class="btn ghost" id="exportBtn">Backup</button><button class="btn gold" id="addQuick">＋ Add record</button></div>
+</header>
+<div class="shell">
+<aside class="sidebar">
+  <div class="nav-label">YOUR HOME</div>
+  <button class="nav active" data-page="dashboard">⌂ <span>Overview</span></button>
+  <button class="nav" data-page="equipment">▣ <span>Equipment</span><b id="count-equipment">0</b></button>
+  <button class="nav" data-page="repairs">🔧 <span>Repairs</span><b id="count-repairs">0</b></button>
+  <button class="nav" data-page="measurements">↔ <span>Measurements</span><b id="count-measurements">0</b></button>
+  <button class="nav" data-page="electrical">ϟ <span>Electrical panel</span></button>
+  <button class="nav" data-page="emergency">✚ <span>Emergency info</span></button>
+  <div class="side-note"><strong>Your information stays yours.</strong><p>Records are stored in this browser on this device. Export a backup regularly.</p></div>
+</aside>
+<main id="main">
+  <section class="welcome"><div><p class="eyebrow">HOME MANAGEMENT</p><h1>Know your home.<br><em>Remember everything.</em></h1><p class="sub">The important details of your home, organized in one place.</p></div><div class="welcome-icon">⌂</div></section>
+  <section class="stats" id="stats"></section>
+  <section class="quick-panel"><div><h2>Quick access</h2><p>Capture important information while it's in front of you.</p></div><div class="quick-actions"><button class="quick" data-add="equipment">＋ Add equipment</button><button class="quick" data-add="repairs">＋ Log a repair</button><button class="quick" data-add="measurements">＋ Add measurement</button></div></section>
+  <section class="section-head"><div><h2 id="activity-title">Recently added</h2><p id="activity-sub">Your latest home records.</p></div><input id="search" class="search" placeholder="Search your records…"></section>
+  <div id="records" class="record-grid"></div>
+</main>
+</div>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-card"><div class="modal-head"><div><p class="eyebrow">HOUSE RECORD</p><h2 id="modalTitle">Add record</h2></div><button class="x" id="closeModal" aria-label="Close">×</button></div><form id="recordForm"><div id="formFields" class="form-fields"></div><div class="form-actions"><button type="button" class="btn ghost" id="cancelBtn">Cancel</button><button type="submit" class="btn teal">Save record</button></div></form></div></div>
+<input type="file" id="importFile" accept="application/json" hidden>
+<script src="app.js"></script>
+</body></html>
